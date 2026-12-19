@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": [".cloudflare/types/index.d.ts", "src/worker", "src/contracts"]
+}

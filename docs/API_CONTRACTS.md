@@ -1,0 +1,47 @@
+# API conventions
+
+One same-origin JSON API under `/api`. Phase 1 implements only the local public `GET /api/health` probe. It checks the D1 schema without returning records. Expect 200 with `{"status":"ready"}`, a sanitized 503 on failure or JSON 404 for unknown API routes. All use `no-store`. See [schemas](../src/contracts/health.ts) and [ADR 4](adr/0004-contracts.md). The groups below are planned. Keep changes additive and version breaking public contracts before external use.
+
+## Boundary map
+
+| Group | Representative operations | Owner rules |
+| --- | --- | --- |
+| `/auth` | Login start/callback, session, logout, display pairing and revocation | [Policy](SECURITY.md) applies before protected handlers. Only login and constrained pending-device exchange can start anonymously. |
+| `/household`, `/settings` | Read members, change zone, set preferences, request household export | Only personal sessions can administer devices, change shared settings or export. |
+| `/groceries` | POST lists, GET list with items, POST items, PATCH or DELETE item | Check off with an explicit boolean. Move by changing list ID in one operation. Archive on delete. |
+| `/tasks` | Task CRUD, PUT occurrence state, GET action history | Require explicit edit scope. Validate original key, series and instance versions. |
+| `/calendar` | Event CRUD, exception changes, GET agenda with from/to dates | Validate half-open range, cap at 42 days per page. Include typed task references and continuation metadata. |
+| `/recipes` | Recipe CRUD, search, POST selection to grocery list, conditional private photo GET | Verify recipe revision, target list and selected IDs. Prevent partial copies. |
+| `/dashboard` | GET today's combined projection and freshness timestamp | Bounded next items plus links to complete lists. No mutation ownership. |
+
+Validate paths, query strings, content type, sizes and strict body schemas. Reject unknown writable fields. Derive actor, capabilities and household exclusively from session. Serialize allowlisted response fields. Parameterize values and map allowed sort names to fixed SQL. GETs are safe. Successful reads/updates return 200, creates 201 with ID and version, removals 204. Paginate with stable sort and ID tie-break. Private responses use `Cache-Control: private, no-store`.
+
+## Example save and failure
+
+```http
+PATCH /api/groceries/items/i7
+Content-Type: application/json
+If-Match: "4"
+Idempotency-Key: example-operation-42
+X-CSRF-Token: <session-bound value>
+
+{"checked":true}
+```
+
+On success return the canonical item with version 5 and `ETag: "5"`. A second phone editing revision 4 receives 412 after scope checks.
+
+```json
+{"error":{"code":"stale_version","message":"This item changed. Review the latest version.","requestId":"r8"}}
+```
+
+Other outcomes include 400 malformed, 401 expired, 403 forbidden capability or CSRF, 404 absent or outside household, 409 reused key with different payload or ambiguous series edit, 413 oversized, 422 invalid fields, 428 missing precondition, 429 rate limit and 503 temporary failure. Include safe field codes where useful. Never echo raw bodies, SQL or provider errors.
+
+## Concurrency and synchronization
+
+1. Partition query keys by session scope, module, resource and filters. Keep drafts independent. For safe one-tap writes cancel stale reads, snapshot the row, mark pending and serialize same-row saves. Use server confirmation for destructive or multi-record edits.
+2. Require a fresh operation ID per intent and `If-Match` on existing resources. For multi-root writes include other expected versions in the body. Validate capability and active parents. Update by household, ID and version with an atomic increment. A new instance uses a unique key and insert-if-absent. Zero matches require a scoped reread.
+3. Multi-statement writes must protect **every** side effect. In a D1 batch insert a unique operation receipt conditionally on all guards, gate each subsequent write on that fresh receipt (including a server-generated attempt ID), and require failures to roll back. Existing receipts never authorize a second execution. On replay verify the same actor, current permission and fingerprint, then return prior result IDs and refetch. A zero-row SQL update alone does not abort a batch. Prove these paths in local D1 before reuse.
+4. Reconcile success, invalidate source/destination, calendar or dashboard as affected. On 412 preserve the draft, show latest and offer reapply against a fresh version or discard. On failure revert only that pending change. On ambiguous timeout refetch and retry with the same key within the window. After expiry require reconciliation before a new intent.
+5. Poll the visible projection about every 30 seconds, deduplicate requests, pause hidden tabs, back off on errors and refresh on focus, reconnect and page restoration. Mark stale and last successful sync. Offline edits cannot report success. On expiry or revocation blank protected views and clear caches. See [testing](TESTING.md).
+
+Future machine clients require separate scoped credentials, consent and audit decisions. Reuse authorized use cases through a new adapter. No machine tokens, MCP service or external integration in this release.
