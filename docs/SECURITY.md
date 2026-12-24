@@ -1,4 +1,14 @@
-# Privacy and security proposal
+# Privacy and security
+
+## Implemented local boundary
+
+Only the Vite development server registers the loopback-only synthetic session issuer. It checks the request origin and accepts three fixed practice choices. Anyone using that preview can assume any of them. Never enter household data or expose the dev server. Its HTTP-only, SameSite Strict practice cookie expires in 24 hours. The production bundle reads a separate host-prefixed cookie and contains no issuer. Always confirm the intended trusted HTTPS origin before enabling live authentication.
+
+The Worker resolves the token digest, active membership, household, session kind, absolute expiry, idle cutoff and revocation. Unsafe authenticated requests also require matching Origin and a session-bound CSRF header. Adults can revoke household display sessions. Kitchen reads counts and lists without notes and can add or check groceries only. It hides private views on suspension or a failed refresh. A new local practice login remains possible after revocation. [Tests](TESTING.md) use synthetic sessions.
+
+## Release policy
+
+The following design requires separate live provider and display approval. No real Google exchange, device enrollment, production session rotation or live rate limiting is implemented.
 
 Assume the origin is reachable by anyone. Google establishes identity. The Worker alone decides household access. The tablet is physically accessible to visitors. Treat the browser, uploaded files, remote documentation and automation input as untrusted. See [ADR 5](adr/0005-identity.md).
 

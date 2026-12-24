@@ -31,6 +31,12 @@ Playwright 1.56.1 is pinned for WebKit compatibility with the current macOS 14 t
 
 Check ignored secret files and generated artifacts before introducing any values. Use placeholders in examples. Separate synthetic test auth from production entry points. Verify bindings before writes. For local failures check Node engines, lockfile, generated types and migration level before changing dependencies. For a blank tablet compare production syntax, unsupported APIs and CSS in Safari Web Inspector. For an HTML API response inspect Worker-first route matching. For stale data inspect query keys, visibility and session expiry.
 
+## Local grocery walkthrough
+
+Use `npm run dev` at the printed 127.0.0.1 address. Open Groceries as Alex, then a separate browser profile as Sam. A second ordinary tab shares the first profile’s cookie. Create two lists, add several lines with Enter, edit a quantity from both profiles, review a conflicting edit, move the item, check it off and undo. Refresh or wait for a visible poll. Kitchen can add and check, with no edit, removal, notes or export access. Check Home counts, then revoke Kitchen from an adult profile. Use synthetic data only, including downloads.
+
+The demo switcher exists only in Vite development. Production builds have no user enrollment until real identity setup is approved. Playwright routes the production UI’s grocery scenarios to a separate built Worker per test with seeded sessions. Never enable practice login on a live origin. See [privacy](SECURITY.md).
+
 ## Change and handoff
 
 Start with [status](PROJECT_STATUS.md), the relevant requirement, ADRs and Git changes. State the slice, risks and acceptance test. Use strict types and small feature modules. Cover behavior through public interfaces. Run affected checks, then the full matrix before release. Update changed references, backlog and status. Report actual evidence and limitations.

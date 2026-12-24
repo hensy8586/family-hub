@@ -1,6 +1,6 @@
 # Household data model
 
-Target model for [ADR 3](adr/0003-data.md), [ADR 5](adr/0005-identity.md) and [ADR 6](adr/0006-time.md). The [glossary](../GLOSSARY.md) defines the terms. Phase 1 [SQL migrations](../migrations) create only `households` and add `time_zone` with an America/Chicago default for existing rows. Grouped children below will inherit the same household through composite keys.
+Target model for [ADR 3](adr/0003-data.md), [ADR 5](adr/0005-identity.md) and [ADR 6](adr/0006-time.md). The [glossary](../GLOSSARY.md) defines the terms. [SQL migrations](../migrations) 0001–0002 establish households and Chicago as the default zone. 0003 adds memberships and expiring session digests. 0004 adds lists, items and operation receipts. Local membership IDs stand in for future identity bindings. A list’s version doubles as its content revision, so moves advance both lists. Items keep their own versions. Grouped children below will inherit the same household through composite keys.
 
 ```mermaid
 erDiagram

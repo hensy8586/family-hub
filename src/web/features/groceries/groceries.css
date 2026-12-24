@@ -1,0 +1,431 @@
+.profiles,
+.grocery-head,
+.grocery-layout,
+.sync,
+.list-heading,
+.profile-strip,
+.list-tabs button,
+.quick,
+.tick,
+.aisle li,
+.basket-title,
+.entry-actions,
+.filters,
+.filters label,
+.list-heading > div:last-child:not(:first-child) {
+  display: flex;
+  align-items: center;
+}
+.profiles,
+.profile-strip {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.shopping {
+  color: var(--ink);
+  --inset: clamp(16px, 3vw, 36px);
+  --quiet: var(--muted);
+}
+.grocery-head,
+.list-heading,
+.list-tabs button,
+.entry-actions {
+  justify-content: space-between;
+  gap: 8px;
+}
+.grocery-head {
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.grocery-head h1 {
+  font-size: clamp(2.25rem, 4vw, 3.3rem);
+}
+.shopping button,
+.profile-strip a {
+  font-weight: 600;
+  color: var(--action);
+  border-radius: 12px;
+  min-width: 44px;
+}
+.shopping button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .shopping button:not(:disabled):hover,
+  .profile-strip a:hover {
+    background: var(--active);
+  }
+}
+.shopping .primary,
+.shopping .primary:not(:disabled):hover {
+  background: var(--action);
+  color: var(--canvas);
+  margin: 0;
+}
+.shopping .primary:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+.sync,
+.profile-strip,
+.list-heading p,
+.empty,
+.start-list p {
+  color: var(--quiet);
+  font-size: 0.94rem;
+}
+.sync {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sync button,
+.profile-strip a,
+.profile-strip button {
+  padding: 10px 6px;
+}
+.grocery-layout {
+  align-items: flex-start;
+  gap: clamp(16px, 2.5vw, 36px);
+}
+.shopping aside {
+  flex: 0 0 26%;
+  min-width: 0;
+}
+.basket-title {
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.basket-title h2 {
+  font-size: 1.6rem;
+}
+.list-tabs {
+  display: grid;
+  gap: 6px;
+}
+.list-tabs button {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.list-tabs button[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--action);
+}
+.list-tabs b {
+  font-size: 0.86rem;
+  min-width: 26px;
+  padding: 3px 7px;
+  background: var(--surface);
+  border-radius: 16px;
+  text-align: center;
+}
+.new-list {
+  padding-inline: 14px;
+  margin-top: 8px;
+}
+.list-form {
+  margin-top: 12px;
+}
+
+.paper {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  padding: var(--inset);
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+}
+.start-list {
+  text-align: center;
+  padding: 64px 8px;
+}
+.start-list svg {
+  width: 44px;
+  height: 44px;
+  color: var(--action);
+  margin-bottom: 16px;
+}
+.start-list p,
+.list-heading p {
+  margin-top: 8px;
+}
+.list-heading h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+.entry {
+  margin-top: 20px;
+}
+.shopping fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.shopping input,
+.shopping select {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 46px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.shopping input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+.quick {
+  gap: 10px;
+}
+.quick button {
+  flex: none;
+  white-space: nowrap;
+  min-height: 46px;
+}
+.entry-actions button,
+.problem button,
+.notice button {
+  font-size: 0.94rem;
+  padding: 0 8px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 0;
+  align-items: end;
+}
+.fields label,
+.list-form label {
+  font-size: 0.9rem;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.fields input,
+.fields select,
+.list-form input {
+  margin-top: 5px;
+  font-weight: 400;
+}
+.shopping .danger,
+.problem {
+  color: var(--attention);
+}
+.filters {
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+.filters label {
+  position: relative;
+  flex: 1.4;
+  min-width: 0;
+}
+.filters svg {
+  position: absolute;
+  left: 12px;
+  color: var(--quiet);
+}
+.filters input {
+  padding-left: 40px;
+}
+.filters select {
+  flex: 1;
+}
+.filters input,
+.filters select {
+  background: var(--canvas);
+  border-color: var(--stroke);
+}
+.aisle h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+  margin: 24px 0 6px;
+}
+.aisle h3 span {
+  color: var(--quiet);
+  font-size: 0.94rem;
+}
+.aisle ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.aisle li {
+  border-top: 1px solid var(--stroke);
+}
+.shopping .tick {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  text-align: left;
+  gap: 14px;
+  padding: 14px 6px;
+  justify-content: flex-start;
+}
+.box {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--action);
+  display: grid;
+  place-items: center;
+}
+.checked .box {
+  background: var(--action);
+  color: var(--surface);
+}
+.row-text {
+  flex: 1;
+  min-width: 0;
+}
+.row-text strong {
+  font-size: 1.125rem;
+  font-weight: 550;
+}
+.checked strong {
+  text-decoration: line-through;
+  color: var(--quiet);
+}
+.row-text small {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.amount {
+  max-width: 32%;
+  font-weight: 500;
+}
+.shopping .row-edit {
+  color: var(--quiet);
+}
+.row-edit svg,
+.list-heading svg {
+  width: 18px;
+}
+.empty {
+  padding: 28px 0;
+  text-align: center;
+}
+.notice,
+.problem {
+  background: var(--canvas);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+.notice {
+  position: sticky;
+  top: 12px;
+  z-index: 1;
+  box-shadow: 0 3px 14px #10281f12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 2px 14px;
+}
+.notice button {
+  margin-left: 10px;
+}
+.shopping .entry-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.shopping .entry-actions button {
+  padding-inline: 2px;
+}
+.shopping .entry-actions {
+  flex-wrap: wrap;
+}
+.shopping .list-form button {
+  margin: 8px 6px 0 0;
+}
+.profile-strip {
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .grocery-layout {
+    display: block;
+  }
+  .shopping aside {
+    margin-bottom: 16px;
+  }
+  .basket-title {
+    display: none;
+  }
+  .list-tabs,
+  .list-tabs button,
+  .new-list {
+    display: inline-flex;
+  }
+  .list-tabs {
+    flex-wrap: wrap;
+  }
+  .list-tabs button {
+    padding: 8px 12px;
+    max-width: 100%;
+  }
+  .new-list {
+    margin-top: 0;
+  }
+  .grocery-head {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .grocery-head {
+    display: flex;
+    align-items: center;
+  }
+  .grocery-head h1 {
+    font-size: 2rem;
+  }
+  .sync {
+    font-size: 0.82rem;
+  }
+  .aisle h3 {
+    margin-top: 12px;
+  }
+  .sync {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .list-heading {
+    align-items: flex-start;
+  }
+  .quick button {
+    padding-inline: 16px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters label {
+    grid-column: 1/-1;
+  }
+  .shopping .tick {
+    padding-inline: 0;
+    gap: 9px;
+  }
+  .row-text strong {
+    font-size: 1.04rem;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .profile-strip {
+    gap: 0 12px;
+  }
+}

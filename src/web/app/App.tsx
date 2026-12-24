@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { ShoppingSummary } from './ShoppingSummary'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import {
   ArrowLeft,
@@ -16,6 +17,7 @@ import { useQuery } from '@tanstack/react-query'
 import { health } from '../../contracts/health'
 import { householdTime } from './time'
 
+const Groceries = lazy(() => import('../features/groceries/Groceries'))
 const spaces = [
   {
     path: 'groceries',
@@ -69,7 +71,7 @@ function Connection() {
             ? 'The local API and database are connected.'
             : 'Couldn’t reach the local API or database. Check the development server and local migrations.'}
       </p>
-      <p>Explore the layout with no personal data. Household features are still in development.</p>
+      <p>Explore the layout and shared shopping lists with synthetic data only.</p>
       <button className="primary" disabled={query.isFetching} onClick={() => void query.refetch()}>
         Check again
       </button>
@@ -147,6 +149,7 @@ function Home() {
   return (
     <>
       <Welcome />
+      <ShoppingSummary />
       <h2 className="section-title">Your spaces</h2>
       <div className="spaces">
         {spaces.map(({ path, name }) => (
@@ -208,20 +211,30 @@ export function App() {
       <main id="content" tabIndex={-1} ref={heading}>
         <Routes>
           <Route path="/" element={<Home />} />
-          {spaces.map(({ path, name, description }) => (
-            <Route
-              path={'/' + path}
-              key={path}
-              element={
-                <section className={'preview ' + path}>
-                  <img src={'/' + path + '.svg'} width="210" height="150" alt="" />
-                  <h1>{name}</h1>
-                  <p>{description}</p>
-                  <BackHome />
-                </section>
-              }
-            />
-          ))}
+          <Route
+            path="/groceries"
+            element={
+              <Suspense fallback={<p role="status">Opening lists…</p>}>
+                <Groceries />
+              </Suspense>
+            }
+          />
+          {spaces
+            .filter((space) => space.path !== 'groceries')
+            .map(({ path, name, description }) => (
+              <Route
+                path={'/' + path}
+                key={path}
+                element={
+                  <section className={'preview ' + path}>
+                    <img src={'/' + path + '.svg'} width="210" height="150" alt="" />
+                    <h1>{name}</h1>
+                    <p>{description}</p>
+                    <BackHome />
+                  </section>
+                }
+              />
+            ))}
           <Route
             path="*"
             element={

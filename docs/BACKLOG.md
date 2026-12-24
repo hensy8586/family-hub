@@ -8,10 +8,10 @@ P0 blocks safe progress or release. P1 is required household functionality. P2 i
 | FH-01 | P0 · Physical check open | 00 | [Browser decision](FH-01.md) and production checks complete. Verify actual model, iPadOS and behavior against the provisional iPad mini 4 / 15.x target before FH-11 sign-off. | P3, ADR 2 |
 | FH-02 | P0 · Done | 01 | Pin compatible local tooling. Build one shell and Worker with synthetic request, isolated D1 migrations, import restrictions and baseline commands. Prove API errors cannot become HTML. | P5, ADR 1/3 |
 | FH-03 | P1 · Done | 02 | Establish tokens, accessible primitives, five destinations and responsive shell. Review rendered phone, tablet and desktop states. | P3, ADR 2 |
-| FH-04 | P0 · Ready | 02, 03 | Verify allowlist, session checks, CSRF and revocation with synthetic identities. Exercise restricted device permissions. Obtain separate Google setup permission for real sign-in smoke test. | P1, ADR 5 |
-| FH-05 | P0 · Planned | 03, 04 | Implement list and item flow from quick entry to archive. Verify one-tap check and restore, filtering, moves, foreign IDs and stale list removal. | G1–G2 |
-| FH-06 | P0 · Planned | 05 | Two clients exercise optimistic updates, replay, 412 draft retention, resume and restricted summary. Measure polling cost. Round-trip a grocery export. | G3, P2/P4, ADR 4 |
-| FH-07 | P1 · Planned | 06 | Ship task lifecycle and recurrence projection. Verify assignment, independent completion, reopening and completion history. | T1–T3, ADR 6 |
+| FH-04 | P0 · Local pass, Google pending | 02, 03 | Verify allowlist, session checks, CSRF and revocation with synthetic identities. Exercise restricted device permissions. Obtain separate Google setup permission for real sign-in smoke test. | P1, ADR 5 |
+| FH-05 | P0 · Local pass | 03, 04 | Implement list and item flow from quick entry to archive. Verify one-tap check and restore, filtering, moves, foreign IDs and stale list removal. | G1–G2 |
+| FH-06 | P0 · Local pass | 05 | Two clients exercise optimistic updates, replay, 412 draft retention, resume and restricted summary. Measure polling cost. Round-trip a grocery export. | G3, P2/P4, ADR 4 |
+| FH-07 | P1 · Awaiting Phase 3 | 06 | Ship task lifecycle and recurrence projection. Verify assignment, independent completion, reopening and completion history. | T1–T3, ADR 6 |
 | FH-08 | P1 · Planned | 07 | Deliver calendar views and important dates. Test zone changes, DST and exceptions with task links. | C1–C3 |
 | FH-09 | P1 · Planned | 06 | Save and find mixed-script recipes. Scale and copy selected lines exactly once. Round-trip readable and structured exports. | R1–R2, ADR 7 |
 | FH-10 | P2 · Deferred | 09, R2 approval | Verify private photo upload, validation, archive, backup, recovery and access denial. | R4 |

@@ -13,6 +13,10 @@ Proposed runbook for [ADR 1](adr/0001-topology.md) and [ADR 3](adr/0003-data.md)
 
 **Expected core hosting $0/month** assuming available Free capacity, standard sign-in, no paid add-ons and a provider hostname. Workers Free includes D1. Confirm account eligibility before setup. Free limits can cause failed requests. Total usage includes other projects, abuse, retries and long-running displays. Review usage weekly initially. Investigate at half of a quota. Never auto-upgrade. Domain registration, independent backup storage, optional media processing, logging beyond allowances and paid plans are excluded. A custom domain may become necessary if chosen auth redirect policies demand it.
 
+### Phase 2 local measurement
+
+One synthetic Home poll for three lists with twenty unchecked items each produced a 242-byte JSON body. Local D1 metadata reported two rows for session resolution and 68 for the counts. At one request every 30 seconds, a continuously visible tablet would make 2,880 scheduled requests and read an estimated 201,600 rows per day for that sample. This excludes focus refreshes, health checks, writes, full list reads and other clients. The browser test observed one summary refresh in a simulated 31 seconds and none while hidden for 61 seconds. Verify real billing and CPU before release.
+
 ## Environments and release
 
 1. Develop with local workerd, local D1, synthetic identities and fixtures. Confirm every binding is local. Disable remote previews and provisioning. A production-like test environment, if approved, needs separate resources, callback URLs, secrets and restricted access.

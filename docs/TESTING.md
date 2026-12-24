@@ -12,6 +12,12 @@ In an isolated local fixture, serve a production-built React route with a second
 - If older, compare an explicit JS target, selective tested polyfills and plain CSS. Check third-party syntax and missing APIs such as structuredClone or Array.toSorted. If React or Query is outside its supported range, document the maintenance cost before changing the stack.
 - If unsafe or unable to run the core flow, recommend a supported replacement. A reduced display client requires separate scope approval. Record unknown results as open, especially cookie persistence and Google sign-in on personal tablet sessions.
 
+## Grocery coverage
+
+[Worker tests](../tests/integration/worker.test.ts) apply the migrations in isolated Miniflare, seed synthetic memberships and session digests, and call the built Worker. They exercise negative access, duplicate and conflicting writes, composite foreign keys, rollback after an injected database failure and export restoration to a separate test household. The test import is private to the suite.
+
+[Browser tests](../tests/e2e/groceries.spec.ts) use independent contexts and a production build. A Playwright route supplies a synthetic session and forwards real API requests to the isolated Worker. Tests cover a lost response after commit, offline retry, conflicting drafts, list changes and a display poll using a controlled browser clock. They bypass actual login and HTTPS cookie delivery. Real Safari, real identity, guest visibility and prolonged device checks remain open. Keep the separate [development walkthrough](DEVELOPMENT.md) for the practice switcher.
+
 ## Verification layers
 
 | Layer | Required evidence as modules land |

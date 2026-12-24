@@ -1,6 +1,6 @@
 # Family Hub architecture
 
-**Phase 1.** The local browser shell, shared readiness contract, Hono Worker and D1 household migrations are implemented. The diagrams describe the target system. Identity, household workflows, media and deployment remain future work. See the [decision index](adr/README.md) for alternatives and approval status.
+**Phase 2.** The local shell, dynamically loaded grocery UI, session and grocery contracts, Worker authorization, D1 storage and Home list counts are implemented. The diagrams show the target system. Google sign-in, display pairing, further modules and deployment remain future work. See the [decision index](adr/README.md).
 
 ## System context and deployment
 

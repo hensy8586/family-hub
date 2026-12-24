@@ -510,3 +510,21 @@ dialog p {
     padding-bottom: 31%;
   }
 }
+
+.shopping-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.shopping-summary h2 {
+  font-size: 1.5rem;
+}
+.shopping-summary a {
+  background: var(--active);
+  border-radius: 22px;
+  padding: 10px 16px;
+  min-height: 44px;
+  color: var(--action);
+}

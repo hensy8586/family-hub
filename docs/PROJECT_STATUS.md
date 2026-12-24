@@ -1,22 +1,25 @@
 # Handoff · 2026-12-19
 
-**Phase 1 conditionally approved. Phase 2 authorized after a local Git checkpoint.** The owner approved the [roadmap](ROADMAP.md) and authorized Phase 1 under the [seven foundational ADRs](adr/README.md). Follow [AGENTS.md](../AGENTS.md) and the [development protocol](DEVELOPMENT.md). No real authentication, household features, remote resources or release.
+**Phase 2 passed locally with synthetic identities. Stop before Phase 3.** Follow [AGENTS.md](../AGENTS.md) and the [development protocol](DEVELOPMENT.md). No real household data, Google provider, cloud resources or deployment. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
 
-## Phase 1 exit evidence
+## Phase 1 approval condition
 
-| Criterion | Observed result |
+The owner accepted the local foundation with iPad mini 4 running iPadOS 15.x as the provisional minimum. **FH-01 remains open for the actual model, OS and physical compatibility.** Obtain model, installed version, latest offered update and browser version later. Use [device checks](TESTING.md) before kitchen sign-off, including real Safari, VoiceOver, long suspension, trusted HTTPS cookies and installed mode. Reassess unsupported hardware before live use.
+
+Local Git checkpoint `6bf26ff` includes the reviewed shell, tools, docs and [early Safari fallbacks](FH-01.md). Its exit review passed lint, build, strict checks and 20 tests including empty and upgrade migrations. WebKit testing used Playwright 1.56.1 due to a protocol error on this Mac with the newer runner. Revisit the pin on a newer host.
+
+## Phase 2 evidence
+
+| Exit | Result |
 | --- | --- |
-| Browser decision before dependencies | [FH-01](FH-01.md) passed in isolation. Safari 15 syntax target, 15.x provisional runtime with inline dialog fallback, native CSS, modern supported hardware fallback. Physical device still unknown. |
-| Responsive shell, navigation and tokens | Home and four intentional preview routes, local illustrations, light/night themes and Chicago clock. Reviewed screenshots and accessibility trees. Fixed phone footer spacing, text wrapping and greeting overlap. |
-| API foundation | Local dev smoke and built preview connected to Hono and D1. Health returns ready with no household data. Missing API routes return JSON 404 even for document requests. An outdated schema returns sanitized 503. |
-| Local migrations | Applied 0001 and 0002 to fresh local D1. Repeating the command returned no pending work. Isolated upgrade preserved a bilingual row and version, applied Chicago default and verified schema constraints. |
-| Toolchain and local isolation | Clean temporary copy installed from the lockfile with cached npm packages and lifecycle scripts disabled. Local CLI, Vite dev, build and preview worked with a placeholder D1 ID. No cloud setup, account or credentials required. |
-| Baseline checks | `npm run check` passed lint, build, both strict TypeScript checks, 6 Vitest unit cases, 2 Miniflare integration cases and 12 Playwright cases. Gzip sizes reported by Vite were 118.64 kB client JS, 2.51 kB CSS and 47.39 kB Worker JS. |
+| Independent clients | Alex and Sam added items using separate local profiles. Automated phone and tablet clients resolved a stale draft, moved a line, checked and restored it, and archived a list. Filtering, quick re-entry focus, long or mixed text and edit details were reviewed in the rendered UI. |
+| Server policy | Built Worker tests covered anonymous, expired, idle, revoked, inactive and foreign-household access, invalid origin and CSRF, invalid fields, oversized requests, display restrictions and logout. The practice issuer returned 404 in the built Worker. |
+| Integrity and recovery | Passed concurrent adds, duplicate and mismatched retry keys, stale list deletion, invalid parent, SQL failure rollback, lost response retry, offline recovery and an archived list during entry. A second synthetic household restored the JSON export including archived records and matched on re-export. |
+| Tablet refresh | An independent WebKit profile using dev cookies updated the Home count from 2 to 3 in 30.335 seconds. Cross-profile check, restore and display revocation passed. Simulated visibility and timer tests covered hidden pause and resume. See [local cost measurement](DEPLOYMENT.md). |
+| Verification | Clean offline npm install with cached packages, four fresh local migrations and `npm run check` passed. ESLint, strict client and Worker types, production build, 6 unit, 6 integration and 24 Playwright tests. Prettier passed. Chromium, WebKit and Firefox ran the browser suite. Inspected shopping layouts from 320 to 1440 CSS px and accessibility trees. |
 
-Chromium and WebKit exercised 320×568, 390×844, 768×1024, 1024×768, 1280×800 and 1440×900. Firefox covered both desktop sizes. Checks included touch, 44 px targets, deep reload, route focus, keyboard skip, failure/retry, dialog dismissal and API routing. The portrait tablet run removed selected newer JS APIs. A separate 320 px test at 200% root text size passed on all three engines. Playwright 1.56.1 is a local test-only pin due to a newer runner's WebKit protocol error on macOS 14. Reassess on a newer host.
+## Remaining work
 
-## Outstanding gates
-
-- Provisional minimum is iPad mini 4 on iPadOS 15.x. Physical compatibility is unverified. Later collect generation, iPadOS version, latest offered update and browser version. No physical Safari, VoiceOver, long suspension, installed mode or trusted-HTTPS session verification. Complete [device checks](TESTING.md) before kitchen sign-off. If unsupported, use a supported device or request a separate scope decision.
-- Recommend a reviewed Git checkpoint of planning, tooling, foundation and tests. Work is uncommitted. Preserve pre-existing files and exclude generated state.
-- After the checkpoint, start [FH-04](BACKLOG.md) with synthetic identities. Confirm shared-display visibility and capabilities before enabling them. Google setup, R2, production infrastructure, paid actions and release each retain their own gates.
+- FH-07 (Tasks) awaits Phase 3 authorization.
+- The [local preview](DEVELOPMENT.md) is for synthetic data. Real Google OIDC enrollment and provider smoke testing require separate approval. Confirm who can view and change shared content before real display pairing. Review [security](SECURITY.md) before use outside loopback.
+- Full active lists and JSON exports currently fit in memory. Revisit pagination, receipt retention, monitoring and measured production costs before larger datasets or release. Future release recovery includes more than the grocery round-trip. No real-device, backup, production or live OAuth validation has run.

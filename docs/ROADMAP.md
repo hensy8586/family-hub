@@ -16,4 +16,4 @@ The sequence validates the riskiest assumptions early. Each phase builds on the 
 
 ### Current gate
 
-The owner approved Phase 0 on 2026-12-19. Phase 1 passed the local exit under [ADR 2](adr/0002-browser.md). See [FH-01](FH-01.md) for the remaining hardware checks and [status](PROJECT_STATUS.md) for evidence. Phase 2 authorized after a Phase 1 Git checkpoint. Start with synthetic access-policy tests and bring a narrow dashboard refresh and restricted-session test into the grocery slice.
+The owner approved Phase 0 on 2026-12-19. Phase 1 passed the local exit under [ADR 2](adr/0002-browser.md). See [FH-01](FH-01.md) for the remaining hardware checks and [status](PROJECT_STATUS.md) for evidence. Phase 1 is recoverable at `6bf26ff`. Phase 2 passed locally with synthetic sessions. Real provider and device checks remain open. Wait for the owner before Phase 3.

@@ -1,6 +1,13 @@
 # API conventions
 
-One same-origin JSON API under `/api`. Phase 1 implements only the local public `GET /api/health` probe. It checks the D1 schema without returning records. Expect 200 with `{"status":"ready"}`, a sanitized 503 on failure or JSON 404 for unknown API routes. All use `no-store`. See [schemas](../src/contracts/health.ts) and [ADR 4](adr/0004-contracts.md). The groups below are planned. Keep changes additive and version breaking public contracts before external use.
+One same-origin JSON API under `/api`. The public readiness check is the local `GET /api/health` probe. It checks the D1 schema without returning records. Expect 200 with `{"status":"ready"}`, a sanitized 503 on failure or JSON 404 for unknown API routes. All use `no-store`. See [schemas](../src/contracts/health.ts) and [ADR 4](adr/0004-contracts.md). See [session](../src/contracts/session.ts) and [grocery](../src/contracts/groceries.ts) schemas for implemented payloads. The table includes future operations. Keep changes additive and version breaking public contracts before external use.
+
+## Phase 2 endpoints
+
+- GET `/api/auth/status` returns the current session or null when no cookie is present. GET `/api/auth/session` requires a valid session. POST `logout` and `revoke-displays` under the same prefix invalidate access. The latter requires an adult. The practice issuer is dev-only.
+- GET `/api/groceries` returns a consistent active snapshot. GET `/api/groceries/summary` returns list IDs, names and remaining counts. GET `/api/groceries/export` is adult-only UTF-8 JSON in `family-hub/groceries/v1` format including archived lists and items. These small-household reads currently return the full result. Measure and introduce pagination before large datasets.
+- POST `/api/groceries/lists` or `/api/groceries/items` to create. PATCH or DELETE the corresponding `/:id` to update or archive. Limit JSON inputs to 16 KiB. Writes return ID, version, replay flag and ETag. Refetch for canonical state. Versioned receipts use a 24-hour retry window. A key reused after expiry is rejected. Retention cleanup is deferred.
+- Session-scoped queries keep drafts in memory. Only list ID and status go into the address bar. Keep free-text search and categories local.
 
 ## Boundary map
 
@@ -28,7 +35,7 @@ X-CSRF-Token: <session-bound value>
 {"checked":true}
 ```
 
-On success return the canonical item with version 5 and `ETag: "5"`. A second phone editing revision 4 receives 412 after scope checks.
+On success return the item ID with version 5 and `ETag: "5"`. A second phone editing revision 4 receives 412 after scope checks.
 
 ```json
 {"error":{"code":"stale_version","message":"This item changed. Review the latest version.","requestId":"r8"}}
