@@ -22,6 +22,10 @@ In an isolated local fixture, serve a production-built React route with a second
 
 The [date tests](../tests/unit/task-dates.test.ts) exercise interval alignment, invalid dates, leap years and household dates across Chicago DST. [Worker tests](../tests/integration/tasks.test.ts) cover household assignment, simultaneous completion, retry, moves across query windows, exceptions, split races, immutable history and a Phase 2 database upgrade. [Browser tests](../tests/e2e/tasks.spec.ts) exercise two separate session contexts, assignment filtering, history and occurrence edits against the built Worker. The tablet run removes selected newer APIs. Physical-device validation remains in FH-01.
 
+## Calendar coverage
+
+[Temporal tests](../tests/unit/calendar-time.test.ts) cover date-only overlap, year boundaries, leap days, nonexistent times and folds. [Worker tests](../tests/integration/calendar.test.ts) check households, retries, simultaneous edits, occurrence moves and cancellations, series splitting, range consistency, zone changes and a Tasks database upgrade. [Browser tests](../tests/e2e/calendar.spec.ts) exercise month, week, agenda, Home links and the Tasks round-trip in independent sessions. The iPad checks in FH-01 remain open.
+
 ## Verification layers
 
 | Layer | Required evidence as modules land |

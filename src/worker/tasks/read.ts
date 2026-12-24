@@ -26,7 +26,7 @@ const inside = (date: string | null, from: string, to: string) =>
   !date || (date >= from && date < to)
 
 async function projection(c: RequestContext, todayOnly = false) {
-  const { household, kind } = c.var.actor
+  const { household } = c.var.actor
   const db = c.env.DB
   const row = await db
     .prepare('SELECT time_zone FROM households WHERE id=?')
@@ -38,6 +38,17 @@ async function projection(c: RequestContext, todayOnly = false) {
   if (!dateOnly.safeParse(from).success) throw invalid()
   const to = todayOnly ? shiftDate(today, 1) : (c.req.query('to') ?? shiftDate(from, 42))
   if (!dateOnly.safeParse(to).success || from >= to || daysBetween(from, to) > 42) throw invalid()
+  return projectTasks(db, c.var.actor, today, from, to)
+}
+
+export async function projectTasks(
+  db: D1Database,
+  actor: RequestContext['var']['actor'],
+  today: string,
+  from: string,
+  to: string,
+) {
+  const { household, kind } = actor
   const [definitions, exceptions, members, bounds] = await db.batch([
     db
       .prepare(

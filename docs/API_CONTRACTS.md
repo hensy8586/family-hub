@@ -15,6 +15,12 @@ One same-origin JSON API under `/api`. The public readiness check is the local `
 - POST `/api/tasks/changes` accepts a [typed command](../src/contracts/tasks.ts) to create, edit, archive, split or change an occurrence. Use a retry key for every command and `If-Match` for an existing task version. Occurrence commands also carry the instance revision. A split bounds the old series and returns the new series ID. A stale revision returns 412. Touched future slots block a split with 409.
 - GET `/api/tasks/history?before=<sequence>` pages adult-only activity with snapshots of title, due date and actor. Practice displays can read tasks with notes omitted and complete open occurrences.
 
+## Calendar endpoints
+
+- GET `/api/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD` returns events that overlap a half-open range of up to 42 household dates. Dated tasks come from the Tasks projection and carry their task ID, original slot, effective due date and completion state. Calendar links to Tasks for task changes. GET `/api/calendar/upcoming` returns up to four important dates in the next 28 household days from the same event projection.
+- POST `/api/calendar/changes` accepts [event commands](../src/contracts/calendar.ts) for create, edit, archive, split and occurrence replacement or cancellation. All writes require an adult and a retry key. Use `If-Match` for event versions and include the exception revision when changing a slot. A split preserves earlier slots and rejects changes that would strand future exceptions.
+- All-day spans store date-only endpoints with an exclusive end. The editor asks for the last displayed day. Timed spans retain absolute UTC endpoints, the named event zone and local inputs. A recurring appointment uses a local start and the elapsed duration of its first appointment. The first appointment must be valid. Later starts in DST gaps are skipped and folds use the earlier instant. One-time edits ask for a fold choice.
+
 ## Boundary map
 
 | Group | Representative operations | Owner rules |

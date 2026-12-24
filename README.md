@@ -2,7 +2,7 @@
 
 Private household planning for two adults sharing groceries, tasks, a calendar and a bilingual cookbook across phones, computers and a kitchen iPad.
 
-**Phase 3 · local grocery and task preview.** Share shopping lists and one-time or repeating tasks. Home shows remaining groceries and today's open or undated work. Calendar and Recipes are preview destinations. Use synthetic data only.
+**Phase 4 · local Calendar preview.** Share groceries, tasks and family dates. Calendar includes dated work from Tasks, and Home shows upcoming important dates. Recipes is a preview destination. Use synthetic data only.
 
 With Node 24 and npm, run `npm ci --ignore-scripts`, `npm run db:migrate:local` and `npm run dev`. Open the loopback address printed by Vite. No Cloudflare account or secrets are needed. Choose Groceries, then Alex or Sam. Use another browser profile for a second shopper or the restricted Kitchen view. These local profiles have no real authentication.
 

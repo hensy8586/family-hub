@@ -1,6 +1,17 @@
 # Handoff · 2026-12-23
 
-**Phase 3 passed locally. Phase 4 awaits authorization.** Phase 2 is recoverable at `1b5f397`. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+**Phase 4 passed locally. Phase 5 awaits authorization.** Phase 3 is recoverable at `65c42ef`. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+
+## Phase 4 evidence
+
+| Criterion | Observed result |
+| --- | --- |
+| Month, week, agenda and Home | Independent browser sessions exercised a multi-day birthday, navigation, the Home date link, and a task completed through its Tasks link. Calendar reflects completion and distinguishes tasks from events. |
+| Event lifecycle and integrity | Adult-only guarded writes create, edit and archive events, replace or cancel an occurrence, and split at a selected original slot. Verified household isolation, retry, stale concurrent writes, moved-in exceptions and future exception guards. |
+| Date and zone behavior | Date-only and timed ranges passed overlap, leap-date, year-boundary and Chicago clock-change checks. A household zone change shifted timed display while preserving the stored instant, event zone and all-day date. Tasks and Calendar share one task projection. |
+| Local verification | Migration 0006 applied locally and preserved Tasks data in a separate upgrade test. `npm run check` passed lint, strict types, production build, 15 unit, 15 integration and 36 browser tests. Reviewed 320–1440 px layouts in Chromium, WebKit and Firefox, including a tablet simulation with selected newer APIs disabled. Physical device validation remains in FH-01. |
+
+The [Calendar contract](API_CONTRACTS.md) follows ADR 6. Repeating spans are limited to 366 days. Active calendar definitions and sparse exceptions are loaded per household. Measure before larger datasets. The household zone is read from existing settings storage.
 
 ## Phase 3 evidence
 
@@ -31,6 +42,6 @@ Local Git checkpoint `6bf26ff` includes the reviewed shell, tools, docs and [ear
 
 ## Remaining work
 
-- After authorization, start FH-08 using the existing date-range projection.
+- Start Cookbook after Phase 5 authorization.
 - The [local preview](DEVELOPMENT.md) is for synthetic data. Real Google OIDC enrollment and provider smoke testing require separate approval. Confirm who can view and change shared content before real display pairing. Review [security](SECURITY.md) before use outside loopback.
 - Full active lists and JSON exports currently fit in memory. Revisit pagination, receipt retention, monitoring and measured production costs before larger datasets or release. Future release recovery includes more than the grocery round-trip. No real-device, backup, production or live OAuth validation has run.

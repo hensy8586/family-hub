@@ -1,6 +1,6 @@
 # Family Hub architecture
 
-**Phase 3.** Groceries and Tasks use shared session controls, a Hono Worker and D1. Home shows grocery counts and a task summary. The diagrams show the target system. Calendar, Cookbook, Google sign-in, display pairing and deployment remain future work. See the [decision index](adr/README.md).
+**Phase 4.** Groceries, Tasks and Calendar use shared session controls, a Hono Worker and D1. Home shows grocery counts, a task summary and important dates. Calendar projects dated tasks from Tasks. The diagrams show the target system. Cookbook, Google sign-in, display pairing and deployment remain future work. See the [decision index](adr/README.md).
 
 ## System context and deployment
 

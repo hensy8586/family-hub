@@ -19,7 +19,8 @@ export function householdDate(now: Date, timeZone: string) {
 }
 
 // UTC Date arithmetic here represents Gregorian dates, never elapsed local time.
-export function isSlot(rule: TaskDraft, slot: string) {
+type CalendarRule = Pick<TaskDraft, 'recurrence' | 'dueDate' | 'step' | 'untilDate'>
+export function isSlot(rule: CalendarRule, slot: string) {
   if (!rule.recurrence) return slot === 'once'
   if (!rule.dueDate || slot < rule.dueDate || (rule.untilDate && slot > rule.untilDate))
     return false
@@ -37,7 +38,7 @@ export function isSlot(rule: TaskDraft, slot: string) {
   return (12 * years + next.getUTCMonth() - start.getUTCMonth()) % rule.step === 0
 }
 
-export function slotsIn(task: Task, from: string, to: string) {
+export function slotsIn(task: CalendarRule & Pick<Task, 'stopBefore'>, from: string, to: string) {
   if (!task.recurrence || !task.dueDate) return []
   const end = task.stopBefore && task.stopBefore < to ? task.stopBefore : to
   const slots: string[] = []
@@ -48,7 +49,7 @@ export function slotsIn(task: Task, from: string, to: string) {
 }
 
 // The editor previews at most three real slots, scanning by interval rather than by day.
-export function nextDates(rule: TaskDraft) {
+export function nextDates(rule: CalendarRule) {
   if (!rule.recurrence || !rule.dueDate) return []
   const start = atMidnight(rule.dueDate)
   const result: string[] = []

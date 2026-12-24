@@ -59,7 +59,7 @@ function TaskWorkspace({ session, clear }: { session: Session; clear: () => void
     taskPage,
     clear,
   )
-  const [tab, setTab] = useState('Open')
+  const [tab, setTab] = useState(params.get('status') === 'completed' ? 'Completed' : 'Open')
   const changeRange = (value?: string) => setParams(value ? { from: value } : {})
   const [message, setMessage] = useState('')
   async function logout() {
@@ -197,6 +197,16 @@ function TaskBoard({ data, tab, session, offline, clear, refresh, range }: Board
   const [conflict, setConflict] = useState<Attempt>()
   const saving = useRef(false)
   const quick = useRef<HTMLInputElement>(null)
+  const [linkParams] = useSearchParams()
+  const linkedId = linkParams.get('task')
+  const linkedSlot = linkParams.get('slot')
+  const linkedRow = useRef<HTMLLIElement>(null)
+  const linkedPresent = data.occurrences.some(
+    (item) => item.task.id === linkedId && item.slot === linkedSlot,
+  )
+  useEffect(() => {
+    if (linkedPresent) linkedRow.current?.focus()
+  }, [linkedPresent, linkedId, linkedSlot])
   const detailPanel = useRef<HTMLElement>(null)
   useEffect(() => {
     if (details && !editor) detailPanel.current?.focus()
@@ -599,7 +609,16 @@ function TaskBoard({ data, tab, session, offline, clear, refresh, range }: Board
               <h2 className={label === 'Overdue' ? 'late' : ''}>{label}</h2>
               <ul>
                 {items.map((item) => (
-                  <li key={item.task.id + '/' + item.slot} className="task-row">
+                  <li
+                    key={item.task.id + '/' + item.slot}
+                    className="task-row"
+                    ref={
+                      item.task.id === linkedId && item.slot === linkedSlot ? linkedRow : undefined
+                    }
+                    tabIndex={
+                      item.task.id === linkedId && item.slot === linkedSlot ? -1 : undefined
+                    }
+                  >
                     {item.state !== 'skipped' && (
                       <button
                         className="task-tick"
