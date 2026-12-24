@@ -26,6 +26,10 @@ The [date tests](../tests/unit/task-dates.test.ts) exercise interval alignment, 
 
 [Temporal tests](../tests/unit/calendar-time.test.ts) cover date-only overlap, year boundaries, leap days, nonexistent times and folds. [Worker tests](../tests/integration/calendar.test.ts) check households, retries, simultaneous edits, occurrence moves and cancellations, series splitting, range consistency, zone changes and a Tasks database upgrade. [Browser tests](../tests/e2e/calendar.spec.ts) exercise month, week, agenda, Home links and the Tasks round-trip in independent sessions. The iPad checks in FH-01 remain open.
 
+## Cookbook coverage
+
+[Amount tests](../tests/unit/recipe-amounts.test.ts) cover rational and range scaling, literal quantities, repeated yield changes, search and readable Markdown. [Worker tests](../tests/integration/recipes.test.ts) cover permissions, revision conflicts, portable round trips, malformed imports, concurrent retries, rollback and migration. [Browser tests](../tests/e2e/cookbook.spec.ts) exercise search and transfer, including a lost response, plus importing, duplicating and reordering a recipe.
+
 ## Verification layers
 
 | Layer | Required evidence as modules land |

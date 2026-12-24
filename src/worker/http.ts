@@ -26,7 +26,7 @@ export function adult(actor: Actor) {
   if (actor.kind !== 'adult') denied()
 }
 
-export async function readJson(c: RequestContext): Promise<unknown> {
+export async function readJson(c: RequestContext, limit = 16 * 1024): Promise<unknown> {
   if (c.req.header('content-type')?.split(';')[0]?.trim().toLowerCase() !== 'application/json')
     throw new Problem(415, 'json_required', 'Send JSON.')
   const reader = c.req.raw.body?.getReader()
@@ -38,7 +38,7 @@ export async function readJson(c: RequestContext): Promise<unknown> {
       const { done, value } = await reader.read()
       if (done) break
       size += value.byteLength
-      if (size > 16384) {
+      if (size > limit) {
         await reader.cancel()
         throw new Problem(413, 'too_large', 'Request too large.')
       }

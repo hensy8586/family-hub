@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query'
 import { health } from '../../contracts/health'
 import { householdTime } from './time'
 
+const Cookbook = lazy(() => import('../features/recipes/Cookbook'))
 const Calendar = lazy(() => import('../features/calendar/Calendar'))
 const Tasks = lazy(() => import('../features/tasks/Tasks'))
 const Groceries = lazy(() => import('../features/groceries/Groceries'))
@@ -27,25 +28,21 @@ const spaces = [
     path: 'groceries',
     name: 'Groceries',
     icon: ShoppingBasket,
-    description: 'Shared shopping lists will live here.',
   },
   {
     path: 'tasks',
     name: 'Tasks',
     icon: CheckSquare,
-    description: 'Household tasks and recurring to-dos will live here.',
   },
   {
     path: 'calendar',
     name: 'Calendar',
     icon: CalendarDays,
-    description: 'Family events and important dates will live here.',
   },
   {
     path: 'recipes',
     name: 'Recipes',
     icon: BookOpen,
-    description: 'Your family cookbook will live here.',
   },
 ]
 const navigation = [{ path: '', name: 'Home', icon: House }, ...spaces]
@@ -241,25 +238,15 @@ export function App() {
               </Suspense>
             }
           />
-          {spaces
-            .filter(
-              (space) =>
-                space.path !== 'groceries' && space.path !== 'tasks' && space.path !== 'calendar',
-            )
-            .map(({ path, name, description }) => (
-              <Route
-                path={'/' + path}
-                key={path}
-                element={
-                  <section className={'preview ' + path}>
-                    <img src={'/' + path + '.svg'} width="210" height="150" alt="" />
-                    <h1>{name}</h1>
-                    <p>{description}</p>
-                    <BackHome />
-                  </section>
-                }
-              />
-            ))}
+          <Route
+            path="/recipes"
+            element={
+              <Suspense fallback={<p role="status">Opening recipes…</p>}>
+                <Cookbook />
+              </Suspense>
+            }
+          />
+
           <Route
             path="*"
             element={

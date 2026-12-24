@@ -43,8 +43,8 @@ erDiagram
 | Task | Title, details, nullable assignee, priority, category, optional due date, optional inline rule and end bound. Recurrence requires a first date. Index active due dates and assignee. |
 | Task instance, action | Migration 0005 materializes exceptions and touched occurrences by household, task and original slot. Store a date override, state and version. Append activity with title, due date and actor snapshots in the same batch. |
 | Event, event exception | Migration 0006 stores validated event and temporal fields as JSON under a scoped, versioned row. An exception retains the original date or local date-time as its key and stores a full replacement or cancellation. Reads load active definitions and sparse exceptions per household. Add indexed overlap filters if measured load warrants them. |
-| Recipe | Title, description, category, notes/adjustments, nonnegative prep and cook minutes, positive base servings and favorite. Index household + active + title, category and favorite. |
-| Ingredient, step, recipe tag | Stable child IDs and unique positions per recipe for ordered ingredients and steps. Ingredient name, quantity variant, unit and note. Step text and optional stage. Unique normalized tag per recipe, index household + tag. |
+| Recipe | Migration 0007 stores a validated recipe aggregate under a household-scoped row and revision. It preserves title, description, tags, category, notes, prep and cook minutes, base servings and favorite. |
+| Ingredient and step | The aggregate stores ordered arrays with stable child IDs. A recipe revision guards all edits, reordering and transfers. Ingredients keep source quantity text, unit, optional flag and note. |
 | Photo (conditional) | Recipe, opaque unique object key, media type, size, digest, dimensions, caption, order and lifecycle (pending/ready/archived). Only ready objects under active recipes may be served. |
 | Operation | Unique household + principal + request ID, command fingerprint, result IDs/version and expiry. Retain through supported retry window (propose 24 hours). Avoid copying private request bodies. |
 
@@ -59,7 +59,7 @@ erDiagram
 
 ## Recipe fidelity and transfer
 
-Represent an amount as either reduced positive integer numerator/denominator, literal text, or unspecified. Store original display text where meaningful and keep the unit separate. Parse exact decimals, mixed numbers and common fractions with bounded integers. Reject zero denominators. Treat “1–2”, “少许” and “to taste” as literals. Scale from base every time by target/base servings, reduce exactly and round only for display. Four to six servings turns 1½ into 2¼. Never infer conversions or merge lines solely by name. Copy the confirmed display amount, unit, name and note into a shopping item, with optional provenance. Source deletion cannot cascade to shopping.
+Keep the entered quantity string and parse recognized whole numbers, decimals, fractions, mixed numbers and numeric ranges into exact rationals. Numeric ranges scale both endpoints. Literal quantities such as “少许” and “to taste” stay unchanged. Reject zero denominators and descending numeric ranges. Scale from the original yield every time and display reduced fractions. Four to six servings turns 1½ into 2¼. Units remain separate. Each transfer appends independent grocery lines and advances the destination list revision in the same batch. Later recipe changes leave those lines intact.
 
 ## Evolution
 

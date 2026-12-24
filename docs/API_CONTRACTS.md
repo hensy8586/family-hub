@@ -21,6 +21,12 @@ One same-origin JSON API under `/api`. The public readiness check is the local `
 - POST `/api/calendar/changes` accepts [event commands](../src/contracts/calendar.ts) for create, edit, archive, split and occurrence replacement or cancellation. All writes require an adult and a retry key. Use `If-Match` for event versions and include the exception revision when changing a slot. A split preserves earlier slots and rejects changes that would strand future exceptions.
 - All-day spans store date-only endpoints with an exclusive end. The editor asks for the last displayed day. Timed spans retain absolute UTC endpoints, the named event zone and local inputs. A recurring appointment uses a local start and the elapsed duration of its first appointment. The first appointment must be valid. Later starts in DST gaps are skipped and folds use the earlier instant. One-time edits ask for a fold choice.
 
+## Cookbook endpoints
+
+- GET `/api/recipes` lists active household recipes with their revisions. Authenticated displays can read recipes. Changes, transfer and export require an adult.
+- POST `/api/recipes/changes` accepts [validated commands](../src/contracts/recipes.ts) for create, edit, favorite, duplicate, archive, import and transfer. Keep the same retry key after a lost response. Existing recipes require `If-Match`. The body limit is 1 MiB. Transfer sends the destination ID, serving count and selected ingredient IDs. The Worker recomputes quantities from the guarded recipe and appends the entire group atomically.
+- GET `/api/recipes/:id/export/json` returns one UTF-8 document with `format: "family-hub/recipe-v1"` and a `recipe` object. Import validates the same format and creates a separate recipe with a new ID. Identical titles are allowed. The same retry key cannot import twice. GET `/api/recipes/:id/export/markdown` provides a readable download. JSON is the round-trip format.
+
 ## Boundary map
 
 | Group | Representative operations | Owner rules |

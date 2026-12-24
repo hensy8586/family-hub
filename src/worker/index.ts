@@ -1,3 +1,6 @@
+import { readCookbook, exportRecipe } from './recipes/read'
+import { writeRecipe } from './recipes/write'
+import { groceryDestinations } from './groceries/recipe-items'
 import { readCalendar } from './calendar/read'
 import { writeCalendar } from './calendar/write'
 import { readGroceries, grocerySummary } from './groceries/read'
@@ -20,7 +23,8 @@ app.use('*', async (c, next) => {
     c.req.path.startsWith('/api/auth/') ||
       c.req.path.startsWith('/api/groceries') ||
       c.req.path.startsWith('/api/tasks') ||
-      c.req.path.startsWith('/api/calendar')
+      c.req.path.startsWith('/api/calendar') ||
+      c.req.path.startsWith('/api/recipes')
       ? 'private, no-store'
       : 'no-store',
   )
@@ -31,7 +35,7 @@ app.use('*', async (c, next) => {
 // Only a synthetic readiness probe is public. Never read household records here.
 app.get('/api/health', async (c) => {
   await c.env.DB.prepare(
-    'SELECT h.time_zone, s.id, l.id, i.id, o.attempt FROM households h, sessions s, grocery_lists l, grocery_items i, grocery_operations o, tasks t, task_instances ti, task_actions ta, task_operations top, calendar_events ce, calendar_exceptions cx, calendar_operations co LIMIT 0',
+    'SELECT h.time_zone, s.id, l.id, i.id, o.attempt FROM households h, sessions s, grocery_lists l, grocery_items i, grocery_operations o, tasks t, task_instances ti, task_actions ta, task_operations top, calendar_events ce, calendar_exceptions cx, calendar_operations co, recipes r, recipe_operations ro LIMIT 0',
   ).all()
   return c.json(health.parse({ status: 'ready' }))
 })
@@ -51,6 +55,7 @@ app.use('/api/groceries/*', authorize)
 app.get('/api/groceries', (c) => readGroceries(c))
 app.get('/api/groceries/export', (c) => readGroceries(c, true))
 app.get('/api/groceries/summary', grocerySummary)
+app.get('/api/groceries/destinations', groceryDestinations)
 for (const resource of ['lists', 'items'] as const) {
   const path = '/api/groceries/' + resource
   app.post(path, (c) => write(c, resource))
@@ -66,6 +71,10 @@ app.use('/api/calendar/*', authorize)
 app.get('/api/calendar', (c) => readCalendar(c))
 app.get('/api/calendar/upcoming', (c) => readCalendar(c, true))
 app.post('/api/calendar/changes', writeCalendar)
+app.use('/api/recipes/*', authorize)
+app.get('/api/recipes', readCookbook)
+app.get('/api/recipes/:id/export/:format', exportRecipe)
+app.post('/api/recipes/changes', writeRecipe)
 app.notFound((c) =>
   c.json(
     apiError.parse({

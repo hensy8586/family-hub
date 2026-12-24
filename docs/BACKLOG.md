@@ -13,9 +13,9 @@ P0 blocks safe progress or release. P1 is required household functionality. P2 i
 | FH-06 | P0 · Local pass | 05 | Two clients exercise optimistic updates, replay, 412 draft retention, resume and restricted summary. Measure polling cost. Round-trip a grocery export. | G3, P2/P4, ADR 4 |
 | FH-07 | P1 · Local pass | 06 | Task lifecycle, household assignment, exceptions, action history and date-range projection verified. Calendar consumes the projection in FH-08. | T1–T3, ADR 6 |
 | FH-08 | P1 · Local pass | 07 | Month, week, agenda, important dates and Tasks integration verified. Covered household zone changes, DST and occurrence exceptions. | C1–C3 |
-| FH-09 | P1 · Awaiting Phase 5 | 06 | Save and find mixed-script recipes. Scale and copy selected lines exactly once. Round-trip readable and structured exports. | R1–R2, ADR 7 |
+| FH-09 | P1 · Local pass | 06 | Verified bilingual recipe workflows, exact scaling, atomic grocery transfer, JSON round trip and readable Markdown export. | R1–R2, ADR 7 |
 | FH-10 | P2 · Deferred | 09, R2 approval | Verify private photo upload, validation, archive, backup, recovery and access denial. | R4 |
-| FH-11 | P1 · Planned | 08, 09 | Complete Home, pairing controls, cooking and optional installation. Verify prolonged actual-device use, night theme, idle guards and remote revoke. | H1–H2, R3 |
+| FH-11 | P1 · Awaiting Phase 6 | 08, 09 | Complete Home, pairing controls, cooking and optional installation. Verify prolonged actual-device use, night theme, idle guards and remote revoke. | H1–H2, R3 |
 | FH-12 | P0 · Planned | 11, 10 if enabled | Rehearse migration, restore and rollback. Review threats, costs and full matrix with evidence. | P1–P5 |
 | FH-13 | P0 · Blocked | 12, production approval | Publish reviewed artifact to confirmed target, verify release smoke tests and record rollback reference. | [Operations](DEPLOYMENT.md) |
 

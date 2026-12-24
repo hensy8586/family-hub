@@ -1,6 +1,17 @@
 # Handoff · 2026-12-23
 
-**Phase 4 passed locally. Phase 5 awaits authorization.** Phase 3 is recoverable at `65c42ef`. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+**Phase 5 passed locally. Phase 6 awaits authorization.** Phase 4 is recoverable at `cad0eeb`. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+
+## Phase 5 evidence
+
+| Criterion | Observed result |
+| --- | --- |
+| Bilingual collection | Independent sessions exercised recipe creation, search, import, duplication, ordered ingredient and step edits, refresh and removal. Fixtures include tomato and eggs and buttermilk pancakes. |
+| Faithful amounts and transfer | Fractions, decimals, ranges and literals passed exact scaling tests. Selected lines retain units and notes. A concurrent replay and a browser retry after a lost response each left one grocery snapshot. Stale or cross-household transfers were rejected. An injected write failure rolled back the whole transfer. |
+| Portable recipes and migration | JSON import reproduced the exported recipe fields and order in a separate household. Markdown included instructions and variations. Unsupported formats and malformed fields were rejected. Migration 0007 applied locally and preserved existing list rows in an upgrade test. |
+| Full checks | `npm run check` passed lint, strict types, production build, 31 unit, 19 integration and 42 browser tests. Reviewed collection and recipe layouts at representative widths from 320 to 1440 CSS px. Chromium, WebKit and Firefox passed. |
+
+The [Cookbook contract](API_CONTRACTS.md) follows ADR 7. Import creates a separate recipe. JSON is the round-trip format. Unrecognized quantities remain literal. Photos require separate authorization. Cookbook currently loads active recipe aggregates per household. Real-device verification remains in FH-01.
 
 ## Phase 4 evidence
 
@@ -42,6 +53,6 @@ Local Git checkpoint `6bf26ff` includes the reviewed shell, tools, docs and [ear
 
 ## Remaining work
 
-- Start Cookbook after Phase 5 authorization.
+- Start the kitchen and full Home work only after Phase 6 authorization.
 - The [local preview](DEVELOPMENT.md) is for synthetic data. Real Google OIDC enrollment and provider smoke testing require separate approval. Confirm who can view and change shared content before real display pairing. Review [security](SECURITY.md) before use outside loopback.
 - Full active lists and JSON exports currently fit in memory. Revisit pagination, receipt retention, monitoring and measured production costs before larger datasets or release. Future release recovery includes more than the grocery round-trip. No real-device, backup, production or live OAuth validation has run.

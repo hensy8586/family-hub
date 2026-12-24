@@ -16,4 +16,4 @@ The sequence validates the riskiest assumptions early. Each phase builds on the 
 
 ### Current gate
 
-Phase 4 passed its local Calendar exit using synthetic sessions. See [status](PROJECT_STATUS.md) for evidence and [FH-01](FH-01.md) for pending device checks. Cookbook awaits Phase 5 authorization.
+Phase 5 passed its local Cookbook exit using synthetic sessions. See [status](PROJECT_STATUS.md) for evidence and [FH-01](FH-01.md) for pending device checks. Kitchen and full Home await Phase 6 authorization.

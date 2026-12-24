@@ -61,7 +61,7 @@ test('navigation and touch targets at representative widths', async ({
       await expect(page.getByRole('main')).toBeFocused()
       await page.reload()
       await expect(page).toHaveTitle('Recipes · Family Hub')
-      await page.getByRole('link', { name: 'Back home' }).click()
+      await nav.getByRole('link', { name: 'Home', exact: true }).click()
       for (const name of ['Tasks', 'Groceries', 'Calendar', 'Home']) {
         const destination = nav.getByRole('link', { name })
         if (hasTouch) await destination.tap()
