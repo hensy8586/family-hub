@@ -13,6 +13,7 @@ export const apiError = z.strictObject({
       'invalid_input',
       'json_required',
       'stale_version',
+      'split_conflict',
       'key_reused',
       'precondition',
       'limit',

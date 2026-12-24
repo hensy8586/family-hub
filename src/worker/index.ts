@@ -1,4 +1,6 @@
 import { readGroceries, grocerySummary } from './groceries/read'
+import { readTasks, readHistory, taskSummary } from './tasks/read'
+import { writeTask } from './tasks/write'
 import { write } from './groceries/write'
 import { getCookie } from 'hono/cookie'
 import { Hono } from 'hono'
@@ -13,7 +15,9 @@ const app = new Hono<AppEnv>()
 app.use('*', async (c, next) => {
   c.header(
     'Cache-Control',
-    c.req.path.startsWith('/api/auth/') || c.req.path.startsWith('/api/groceries')
+    c.req.path.startsWith('/api/auth/') ||
+      c.req.path.startsWith('/api/groceries') ||
+      c.req.path.startsWith('/api/tasks')
       ? 'private, no-store'
       : 'no-store',
   )
@@ -24,7 +28,7 @@ app.use('*', async (c, next) => {
 // Only a synthetic readiness probe is public. Never read household records here.
 app.get('/api/health', async (c) => {
   await c.env.DB.prepare(
-    'SELECT h.time_zone, s.id, l.id, i.id, o.attempt FROM households h, sessions s, grocery_lists l, grocery_items i, grocery_operations o LIMIT 0',
+    'SELECT h.time_zone, s.id, l.id, i.id, o.attempt FROM households h, sessions s, grocery_lists l, grocery_items i, grocery_operations o, tasks t, task_instances ti, task_actions ta, task_operations top LIMIT 0',
   ).all()
   return c.json(health.parse({ status: 'ready' }))
 })
@@ -50,6 +54,11 @@ for (const resource of ['lists', 'items'] as const) {
   app.patch(path + '/:id', (c) => write(c, resource))
   app.delete(path + '/:id', (c) => write(c, resource))
 }
+app.use('/api/tasks/*', authorize)
+app.get('/api/tasks', readTasks)
+app.get('/api/tasks/history', readHistory)
+app.get('/api/tasks/summary', taskSummary)
+app.post('/api/tasks/changes', writeTask)
 app.notFound((c) =>
   c.json(
     apiError.parse({

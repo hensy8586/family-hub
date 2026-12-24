@@ -8,12 +8,6 @@ export interface Intent {
   version?: number
   fields?: Patch
 }
-export function operationKey() {
-  // getRandomValues also works in early Safari 15 without crypto.randomUUID.
-  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
-    b.toString(16).padStart(2, '0'),
-  ).join('')
-}
 export async function save(session: Session, intent: Intent, key: string) {
   const { resource, id, version, fields } = intent
   const response = await send(

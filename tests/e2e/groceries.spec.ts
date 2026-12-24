@@ -27,7 +27,7 @@ async function shopper(page: Page, house: Fixture, name: string, display = false
   await page.route('**/api/**', async (route) => {
     const req = route.request()
     const url = new URL(req.url())
-    if (url.pathname.endsWith('/summary')) metrics.summary++
+    if (url.pathname === '/api/groceries/summary') metrics.summary++
     if (url.pathname === '/api/groceries') metrics.reads++
     const response = await house.mf.dispatchFetch(req.url(), {
       method: req.method(),

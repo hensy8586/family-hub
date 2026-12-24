@@ -1,3 +1,4 @@
+import { TaskSummary } from './TaskSummary'
 import { ShoppingSummary } from './ShoppingSummary'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
@@ -17,6 +18,7 @@ import { useQuery } from '@tanstack/react-query'
 import { health } from '../../contracts/health'
 import { householdTime } from './time'
 
+const Tasks = lazy(() => import('../features/tasks/Tasks'))
 const Groceries = lazy(() => import('../features/groceries/Groceries'))
 const spaces = [
   {
@@ -150,6 +152,7 @@ function Home() {
     <>
       <Welcome />
       <ShoppingSummary />
+      <TaskSummary />
       <h2 className="section-title">Your spaces</h2>
       <div className="spaces">
         {spaces.map(({ path, name }) => (
@@ -219,8 +222,16 @@ export function App() {
               </Suspense>
             }
           />
+          <Route
+            path="/tasks"
+            element={
+              <Suspense fallback={<p role="status">Opening tasks…</p>}>
+                <Tasks />
+              </Suspense>
+            }
+          />
           {spaces
-            .filter((space) => space.path !== 'groceries')
+            .filter((space) => space.path !== 'groceries' && space.path !== 'tasks')
             .map(({ path, name, description }) => (
               <Route
                 path={'/' + path}

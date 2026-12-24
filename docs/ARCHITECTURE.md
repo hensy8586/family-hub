@@ -1,6 +1,6 @@
 # Family Hub architecture
 
-**Phase 2.** The local shell, dynamically loaded grocery UI, session and grocery contracts, Worker authorization, D1 storage and Home list counts are implemented. The diagrams show the target system. Google sign-in, display pairing, further modules and deployment remain future work. See the [decision index](adr/README.md).
+**Phase 3.** Groceries and Tasks use shared session controls, a Hono Worker and D1. Home shows grocery counts and a task summary. The diagrams show the target system. Calendar, Cookbook, Google sign-in, display pairing and deployment remain future work. See the [decision index](adr/README.md).
 
 ## System context and deployment
 

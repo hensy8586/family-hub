@@ -1,66 +1,18 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { localIdentity, type Session } from '../../../contracts/session'
+import type { Session } from '../../../contracts/session'
 import { groceries } from '../../../contracts/groceries'
 import { send, useAccess, useProjection, RequestError } from '../../app/private'
+import { PracticeAccess } from '../../app/PracticeAccess'
 import { Board } from './Board'
 import './groceries.css'
 
 export default function Groceries() {
   const { session, clear } = useAccess()
-  const [error, setError] = useState(false)
-  const [busy, setBusy] = useState(false)
-  async function login(name: string) {
-    setBusy(true)
-    try {
-      await send('local/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(name),
-      })
-      const result = await session.refetch()
-      setError(!result.data)
-    } catch {
-      setError(true)
-    } finally {
-      setBusy(false)
-    }
-  }
-  if (session.data) return <Workspace key={session.data.id} session={session.data} clear={clear} />
-  return (
-    <section className="preview groceries">
-      <img width="175" height="125" alt="" src="/groceries.svg" />
-      <h1>Groceries</h1>
-      {session.isPending ? (
-        <p>Checking access…</p>
-      ) : session.isError ? (
-        <button className="primary" onClick={() => void session.refetch()}>
-          Retry connection
-        </button>
-      ) : import.meta.env.DEV ? (
-        <>
-          <p>Choose a practice profile. Alex and Sam share lists. Kitchen has limited access.</p>
-          <div className="profiles">
-            {localIdentity.options.map((name) => (
-              <button
-                className="primary"
-                key={name}
-                disabled={busy}
-                onClick={() => void login(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <p>Local demo only. Use made-up data.</p>
-          {error && (
-            <p role="alert">Couldn’t start the preview. Check local migrations and retry.</p>
-          )}
-        </>
-      ) : (
-        <p>Sign-in is unavailable in this build.</p>
-      )}
-    </section>
+  return session.data ? (
+    <Workspace key={session.data.id} session={session.data} clear={clear} />
+  ) : (
+    <PracticeAccess session={session} title="Groceries" art="/groceries.svg" />
   )
 }
 function Workspace({ session, clear }: { session: Session; clear: () => void }) {

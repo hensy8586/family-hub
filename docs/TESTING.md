@@ -18,6 +18,10 @@ In an isolated local fixture, serve a production-built React route with a second
 
 [Browser tests](../tests/e2e/groceries.spec.ts) use independent contexts and a production build. A Playwright route supplies a synthetic session and forwards real API requests to the isolated Worker. Tests cover a lost response after commit, offline retry, conflicting drafts, list changes and a display poll using a controlled browser clock. They bypass actual login and HTTPS cookie delivery. Real Safari, real identity, guest visibility and prolonged device checks remain open. Keep the separate [development walkthrough](DEVELOPMENT.md) for the practice switcher.
 
+## Tasks coverage
+
+The [date tests](../tests/unit/task-dates.test.ts) exercise interval alignment, invalid dates, leap years and household dates across Chicago DST. [Worker tests](../tests/integration/tasks.test.ts) cover household assignment, simultaneous completion, retry, moves across query windows, exceptions, split races, immutable history and a Phase 2 database upgrade. [Browser tests](../tests/e2e/tasks.spec.ts) exercise two separate session contexts, assignment filtering, history and occurrence edits against the built Worker. The tablet run removes selected newer APIs. Physical-device validation remains in FH-01.
+
 ## Verification layers
 
 | Layer | Required evidence as modules land |

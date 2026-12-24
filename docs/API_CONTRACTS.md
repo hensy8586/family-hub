@@ -9,6 +9,12 @@ One same-origin JSON API under `/api`. The public readiness check is the local `
 - POST `/api/groceries/lists` or `/api/groceries/items` to create. PATCH or DELETE the corresponding `/:id` to update or archive. Limit JSON inputs to 16 KiB. Writes return ID, version, replay flag and ETag. Refetch for canonical state. Versioned receipts use a 24-hour retry window. A key reused after expiry is rejected. Retention cleanup is deferred.
 - Session-scoped queries keep drafts in memory. Only list ID and status go into the address bar. Keep free-text search and categories local.
 
+## Tasks endpoints
+
+- GET `/api/tasks?from=YYYY-MM-DD&to=YYYY-MM-DD` projects a half-open range of up to 42 household dates plus undated tasks. The default starts 14 days before today. Use `task.id` and `slot` together for identity and `date` for the effective due date. Calendar can use dated, non-skipped rows from this projection. `GET /api/tasks/summary` counts today's open work and undated tasks.
+- POST `/api/tasks/changes` accepts a [typed command](../src/contracts/tasks.ts) to create, edit, archive, split or change an occurrence. Use a retry key for every command and `If-Match` for an existing task version. Occurrence commands also carry the instance revision. A split bounds the old series and returns the new series ID. A stale revision returns 412. Touched future slots block a split with 409.
+- GET `/api/tasks/history?before=<sequence>` pages adult-only activity with snapshots of title, due date and actor. Practice displays can read tasks with notes omitted and complete open occurrences.
+
 ## Boundary map
 
 | Group | Representative operations | Owner rules |

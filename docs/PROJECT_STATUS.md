@@ -1,6 +1,17 @@
-# Handoff · 2026-12-19
+# Handoff · 2026-12-23
 
-**Phase 2 passed locally with synthetic identities. Stop before Phase 3.** Follow [AGENTS.md](../AGENTS.md) and the [development protocol](DEVELOPMENT.md). No real household data, Google provider, cloud resources or deployment. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+**Phase 3 passed locally. Phase 4 awaits authorization.** Phase 2 is recoverable at `1b5f397`. See the [roadmap](ROADMAP.md) and [backlog](BACKLOG.md).
+
+## Phase 3 evidence
+
+| Exit | Observed result |
+| --- | --- |
+| One-time and recurring lifecycle | Quick entry, assignment, priority, categories, notes, grouped views, edit, complete, reopen and archive. Independent phone and tablet sessions exercised synchronization. |
+| Exceptions and history | Monthly and yearly skips, weekly intervals, Chicago DST and zone fixtures passed. A moved occurrence appears only on its effective date. Skip and restore preserve its key. Series splits preserve earlier activity and guard against concurrent changes and touched future slots. |
+| Database and access | Migration 0005 applied locally and preserved pre-existing groceries in an isolated upgrade. Household, revision, display capability and retry tests passed. |
+| Full checks | `npm run check` passed lint, build, strict types, 9 unit, 10 integration and 30 Playwright tests. Checked rendered phone, tablet and desktop layouts in Chromium, WebKit and Firefox. The tablet simulation removed selected newer APIs. Physical testing remains open. |
+
+The [task projection](API_CONTRACTS.md) exposes stable occurrence identity and effective dates for Calendar. Schedule edits split a series. Affected future exceptions must be reconciled before the split can proceed. Occurrence overrides cover moving and skipping. Use series details for metadata changes.
 
 ## Phase 1 approval condition
 
@@ -20,6 +31,6 @@ Local Git checkpoint `6bf26ff` includes the reviewed shell, tools, docs and [ear
 
 ## Remaining work
 
-- FH-07 (Tasks) awaits Phase 3 authorization.
+- After authorization, start FH-08 using the existing date-range projection.
 - The [local preview](DEVELOPMENT.md) is for synthetic data. Real Google OIDC enrollment and provider smoke testing require separate approval. Confirm who can view and change shared content before real display pairing. Review [security](SECURITY.md) before use outside loopback.
 - Full active lists and JSON exports currently fit in memory. Revisit pagination, receipt retention, monitoring and measured production costs before larger datasets or release. Future release recovery includes more than the grocery round-trip. No real-device, backup, production or live OAuth validation has run.

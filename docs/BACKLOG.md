@@ -11,8 +11,8 @@ P0 blocks safe progress or release. P1 is required household functionality. P2 i
 | FH-04 | P0 · Local pass, Google pending | 02, 03 | Verify allowlist, session checks, CSRF and revocation with synthetic identities. Exercise restricted device permissions. Obtain separate Google setup permission for real sign-in smoke test. | P1, ADR 5 |
 | FH-05 | P0 · Local pass | 03, 04 | Implement list and item flow from quick entry to archive. Verify one-tap check and restore, filtering, moves, foreign IDs and stale list removal. | G1–G2 |
 | FH-06 | P0 · Local pass | 05 | Two clients exercise optimistic updates, replay, 412 draft retention, resume and restricted summary. Measure polling cost. Round-trip a grocery export. | G3, P2/P4, ADR 4 |
-| FH-07 | P1 · Awaiting Phase 3 | 06 | Ship task lifecycle and recurrence projection. Verify assignment, independent completion, reopening and completion history. | T1–T3, ADR 6 |
-| FH-08 | P1 · Planned | 07 | Deliver calendar views and important dates. Test zone changes, DST and exceptions with task links. | C1–C3 |
+| FH-07 | P1 · Local pass | 06 | Task lifecycle, household assignment, exceptions, action history and date-range projection verified. Calendar consumes the projection in FH-08. | T1–T3, ADR 6 |
+| FH-08 | P1 · Awaiting Phase 4 | 07 | Deliver calendar views and important dates. Test zone changes, DST and exceptions with task links. | C1–C3 |
 | FH-09 | P1 · Planned | 06 | Save and find mixed-script recipes. Scale and copy selected lines exactly once. Round-trip readable and structured exports. | R1–R2, ADR 7 |
 | FH-10 | P2 · Deferred | 09, R2 approval | Verify private photo upload, validation, archive, backup, recovery and access denial. | R4 |
 | FH-11 | P1 · Planned | 08, 09 | Complete Home, pairing controls, cooking and optional installation. Verify prolonged actual-device use, night theme, idle guards and remote revoke. | H1–H2, R3 |
